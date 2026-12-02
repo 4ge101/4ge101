@@ -27,28 +27,28 @@ text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <g class="f" style="animation-delay:0.2s">
 <rect x="14" y="44" width="226" height="88" rx="8" class="tile"/>
 <text x="28" y="68" class="lab">$ current streak</text>
-<text x="28" y="102" class="val g">43</text>
+<text x="28" y="102" class="val g">44</text>
 <text x="70" y="102" class="unit">days</text>
-<text x="28" y="121" class="sub">Oct 19 – Nov 30</text>
+<text x="28" y="121" class="sub">Oct 19 – Dec 1</text>
 </g>
 <g class="f" style="animation-delay:0.32s">
 <rect x="250" y="44" width="226" height="88" rx="8" class="tile"/>
 <text x="264" y="68" class="lab">$ longest streak</text>
-<text x="264" y="102" class="val">43</text>
+<text x="264" y="102" class="val">44</text>
 <text x="306" y="102" class="unit">days</text>
-<text x="264" y="121" class="sub">Oct 19 – Nov 30</text>
+<text x="264" y="121" class="sub">Oct 19 – Dec 1</text>
 </g>
 <g class="f" style="animation-delay:0.44s">
 <rect x="14" y="142" width="226" height="88" rx="8" class="tile"/>
 <text x="28" y="166" class="lab">$ contributions</text>
-<text x="28" y="200" class="val">427</text>
+<text x="28" y="200" class="val">429</text>
 <text x="28" y="219" class="sub">in the last year</text>
 </g>
 <g class="f" style="animation-delay:0.56s">
 <rect x="250" y="142" width="226" height="88" rx="8" class="tile"/>
 <text x="264" y="166" class="lab">$ active days</text>
-<text x="264" y="200" class="val">204</text>
-<text x="323" y="200" class="unit">/ 366</text>
+<text x="264" y="200" class="val">205</text>
+<text x="323" y="200" class="unit">/ 368</text>
 <text x="264" y="219" class="sub">56% of the year</text>
 </g>
 <g class="f" style="animation-delay:0.68s">
@@ -66,32 +66,34 @@ text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <g class="f" style="animation-delay:1s">
 <rect x="14" y="338" width="462" height="160" rx="8" class="tile"/>
 <text x="28" y="362" class="lab">$ contributions / month</text>
-<rect class="bar" x="34.7" y="470.0" width="20" height="2.0" rx="2" style="animation-delay:1.10s"/>
-<text x="44.7" y="488" class="mon" text-anchor="middle">N</text>
-<rect class="bar" x="68.1" y="460.0" width="20" height="12.0" rx="2" style="animation-delay:1.16s"/>
-<text x="78.1" y="488" class="mon" text-anchor="middle">D</text>
-<rect class="bar" x="101.5" y="461.7" width="20" height="10.3" rx="2" style="animation-delay:1.22s"/>
-<text x="111.5" y="488" class="mon" text-anchor="middle">J</text>
-<rect class="bar" x="134.8" y="437.7" width="20" height="34.3" rx="2" style="animation-delay:1.28s"/>
-<text x="144.8" y="488" class="mon" text-anchor="middle">F</text>
-<rect class="bar" x="168.2" y="402.6" width="20" height="69.4" rx="2" style="animation-delay:1.34s"/>
-<text x="178.2" y="488" class="mon" text-anchor="middle">M</text>
-<rect class="bar" x="201.6" y="429.1" width="20" height="42.9" rx="2" style="animation-delay:1.40s"/>
-<text x="211.6" y="488" class="mon" text-anchor="middle">A</text>
-<rect class="bar" x="235.0" y="443.7" width="20" height="28.3" rx="2" style="animation-delay:1.46s"/>
-<text x="245.0" y="488" class="mon" text-anchor="middle">M</text>
-<rect class="bar" x="268.4" y="455.7" width="20" height="16.3" rx="2" style="animation-delay:1.52s"/>
-<text x="278.4" y="488" class="mon" text-anchor="middle">J</text>
-<rect class="bar" x="301.8" y="470.0" width="20" height="2.0" rx="2" style="animation-delay:1.58s"/>
-<text x="311.8" y="488" class="mon" text-anchor="middle">J</text>
-<rect class="bar" x="335.2" y="466.9" width="20" height="5.1" rx="2" style="animation-delay:1.64s"/>
-<text x="345.2" y="488" class="mon" text-anchor="middle">A</text>
-<rect class="bar" x="368.5" y="463.4" width="20" height="8.6" rx="2" style="animation-delay:1.70s"/>
-<text x="378.5" y="488" class="mon" text-anchor="middle">S</text>
-<rect class="bar top" x="401.9" y="388.0" width="20" height="84.0" rx="2" style="animation-delay:1.76s"/>
-<text x="411.9" y="382.0" class="peak" text-anchor="middle">98</text>
-<text x="411.9" y="488" class="mon" text-anchor="middle">O</text>
-<rect class="bar" x="435.3" y="417.1" width="20" height="54.9" rx="2" style="animation-delay:1.82s"/>
-<text x="445.3" y="488" class="mon" text-anchor="middle">N</text>
+<rect class="bar" x="33.5" y="470.0" width="20" height="2.0" rx="2" style="animation-delay:1.10s"/>
+<text x="43.5" y="488" class="mon" text-anchor="middle">N</text>
+<rect class="bar" x="64.5" y="460.0" width="20" height="12.0" rx="2" style="animation-delay:1.16s"/>
+<text x="74.5" y="488" class="mon" text-anchor="middle">D</text>
+<rect class="bar" x="95.5" y="461.7" width="20" height="10.3" rx="2" style="animation-delay:1.22s"/>
+<text x="105.5" y="488" class="mon" text-anchor="middle">J</text>
+<rect class="bar" x="126.5" y="437.7" width="20" height="34.3" rx="2" style="animation-delay:1.28s"/>
+<text x="136.5" y="488" class="mon" text-anchor="middle">F</text>
+<rect class="bar" x="157.5" y="402.6" width="20" height="69.4" rx="2" style="animation-delay:1.34s"/>
+<text x="167.5" y="488" class="mon" text-anchor="middle">M</text>
+<rect class="bar" x="188.5" y="429.1" width="20" height="42.9" rx="2" style="animation-delay:1.40s"/>
+<text x="198.5" y="488" class="mon" text-anchor="middle">A</text>
+<rect class="bar" x="219.5" y="443.7" width="20" height="28.3" rx="2" style="animation-delay:1.46s"/>
+<text x="229.5" y="488" class="mon" text-anchor="middle">M</text>
+<rect class="bar" x="250.5" y="455.7" width="20" height="16.3" rx="2" style="animation-delay:1.52s"/>
+<text x="260.5" y="488" class="mon" text-anchor="middle">J</text>
+<rect class="bar" x="281.5" y="470.0" width="20" height="2.0" rx="2" style="animation-delay:1.58s"/>
+<text x="291.5" y="488" class="mon" text-anchor="middle">J</text>
+<rect class="bar" x="312.5" y="466.9" width="20" height="5.1" rx="2" style="animation-delay:1.64s"/>
+<text x="322.5" y="488" class="mon" text-anchor="middle">A</text>
+<rect class="bar" x="343.5" y="463.4" width="20" height="8.6" rx="2" style="animation-delay:1.70s"/>
+<text x="353.5" y="488" class="mon" text-anchor="middle">S</text>
+<rect class="bar top" x="374.5" y="388.0" width="20" height="84.0" rx="2" style="animation-delay:1.76s"/>
+<text x="384.5" y="382.0" class="peak" text-anchor="middle">98</text>
+<text x="384.5" y="488" class="mon" text-anchor="middle">O</text>
+<rect class="bar" x="405.5" y="416.3" width="20" height="55.7" rx="2" style="animation-delay:1.82s"/>
+<text x="415.5" y="488" class="mon" text-anchor="middle">N</text>
+<rect class="bar" x="436.5" y="470.0" width="20" height="2.0" rx="2" style="animation-delay:1.88s"/>
+<text x="446.5" y="488" class="mon" text-anchor="middle">D</text>
 </g>
 </svg>
