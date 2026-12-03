@@ -27,28 +27,28 @@ text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <g class="f" style="animation-delay:0.2s">
 <rect x="14" y="44" width="226" height="88" rx="8" class="tile"/>
 <text x="28" y="68" class="lab">$ current streak</text>
-<text x="28" y="102" class="val g">44</text>
+<text x="28" y="102" class="val g">45</text>
 <text x="70" y="102" class="unit">days</text>
-<text x="28" y="121" class="sub">Oct 19 – Dec 1</text>
+<text x="28" y="121" class="sub">Oct 19 – Dec 2</text>
 </g>
 <g class="f" style="animation-delay:0.32s">
 <rect x="250" y="44" width="226" height="88" rx="8" class="tile"/>
 <text x="264" y="68" class="lab">$ longest streak</text>
-<text x="264" y="102" class="val">44</text>
+<text x="264" y="102" class="val">45</text>
 <text x="306" y="102" class="unit">days</text>
-<text x="264" y="121" class="sub">Oct 19 – Dec 1</text>
+<text x="264" y="121" class="sub">Oct 19 – Dec 2</text>
 </g>
 <g class="f" style="animation-delay:0.44s">
 <rect x="14" y="142" width="226" height="88" rx="8" class="tile"/>
 <text x="28" y="166" class="lab">$ contributions</text>
-<text x="28" y="200" class="val">429</text>
+<text x="28" y="200" class="val">431</text>
 <text x="28" y="219" class="sub">in the last year</text>
 </g>
 <g class="f" style="animation-delay:0.56s">
 <rect x="250" y="142" width="226" height="88" rx="8" class="tile"/>
 <text x="264" y="166" class="lab">$ active days</text>
-<text x="264" y="200" class="val">205</text>
-<text x="323" y="200" class="unit">/ 368</text>
+<text x="264" y="200" class="val">206</text>
+<text x="323" y="200" class="unit">/ 369</text>
 <text x="264" y="219" class="sub">56% of the year</text>
 </g>
 <g class="f" style="animation-delay:0.68s">
@@ -93,7 +93,7 @@ text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 <text x="384.5" y="488" class="mon" text-anchor="middle">O</text>
 <rect class="bar" x="405.5" y="416.3" width="20" height="55.7" rx="2" style="animation-delay:1.82s"/>
 <text x="415.5" y="488" class="mon" text-anchor="middle">N</text>
-<rect class="bar" x="436.5" y="470.0" width="20" height="2.0" rx="2" style="animation-delay:1.88s"/>
+<rect class="bar" x="436.5" y="469.4" width="20" height="2.6" rx="2" style="animation-delay:1.88s"/>
 <text x="446.5" y="488" class="mon" text-anchor="middle">D</text>
 </g>
 </svg>
