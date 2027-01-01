@@ -1,97 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="490" height="512" viewBox="0 0 490 512">
-<style>
-text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.tile { fill: #11161d; stroke: #21262d; }
-.lab { fill: #8b949e; font-size: 12px; }
-.val { fill: #f0f6fc; font-size: 28px; font-weight: bold; }
-.val.g { fill: #39d353; }
-.unit { fill: #8b949e; font-size: 14px; }
-.sub { fill: #6e7681; font-size: 11px; }
-.mon { fill: #8b949e; font-size: 11px; }
-.peak { fill: #c9d1d9; font-size: 11px; }
-.ttl { fill: #6e7681; font-size: 10px; }
-.f { opacity: 0; animation: fade 0.5s ease forwards; }
-.bar { fill: #26a641; transform-box: fill-box; transform-origin: 50% 100%;
-       transform: scaleY(0); animation: grow 0.6s ease forwards; }
-.bar.top { fill: #39d353; }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-</style>
-<rect width="490" height="512" rx="10" fill="#0d1117" stroke="#30363d"/>
-<rect width="490" height="30" rx="10" fill="#161b22"/>
-<rect y="20" width="490" height="10" fill="#161b22"/>
-<circle cx="18" cy="15" r="5" fill="#ff5f56"/>
-<circle cx="36" cy="15" r="5" fill="#ffbd2e"/>
-<circle cx="54" cy="15" r="5" fill="#27c93f"/>
-<text x="245.0" y="19" class="ttl" text-anchor="middle">4ge101@github: ~$ ./stats.sh</text>
-<g class="f" style="animation-delay:0.2s">
-<rect x="14" y="44" width="226" height="88" rx="8" class="tile"/>
-<text x="28" y="68" class="lab">$ current streak</text>
-<text x="28" y="102" class="val g">74</text>
-<text x="70" y="102" class="unit">days</text>
-<text x="28" y="121" class="sub">Oct 19 – Dec 31</text>
-</g>
-<g class="f" style="animation-delay:0.32s">
-<rect x="250" y="44" width="226" height="88" rx="8" class="tile"/>
-<text x="264" y="68" class="lab">$ longest streak</text>
-<text x="264" y="102" class="val">74</text>
-<text x="306" y="102" class="unit">days</text>
-<text x="264" y="121" class="sub">Oct 19 – Dec 31</text>
-</g>
-<g class="f" style="animation-delay:0.44s">
-<rect x="14" y="142" width="226" height="88" rx="8" class="tile"/>
-<text x="28" y="166" class="lab">$ contributions</text>
-<text x="28" y="200" class="val">489</text>
-<text x="28" y="219" class="sub">in the last year</text>
-</g>
-<g class="f" style="animation-delay:0.56s">
-<rect x="250" y="142" width="226" height="88" rx="8" class="tile"/>
-<text x="264" y="166" class="lab">$ active days</text>
-<text x="264" y="200" class="val">224</text>
-<text x="323" y="200" class="unit">/ 369</text>
-<text x="264" y="219" class="sub">61% of the year</text>
-</g>
-<g class="f" style="animation-delay:0.68s">
-<rect x="14" y="240" width="226" height="88" rx="8" class="tile"/>
-<text x="28" y="264" class="lab">$ best day</text>
-<text x="28" y="298" class="val">17</text>
-<text x="28" y="317" class="sub">Oct 26</text>
-</g>
-<g class="f" style="animation-delay:0.8s">
-<rect x="250" y="240" width="226" height="88" rx="8" class="tile"/>
-<text x="264" y="264" class="lab">$ avg / active day</text>
-<text x="264" y="298" class="val">2.2</text>
-<text x="264" y="317" class="sub">contributions</text>
-</g>
-<g class="f" style="animation-delay:1s">
-<rect x="14" y="338" width="462" height="160" rx="8" class="tile"/>
-<text x="28" y="362" class="lab">$ contributions / month</text>
-<rect class="bar" x="34.7" y="470.0" width="20" height="2.0" rx="2" style="animation-delay:1.10s"/>
-<text x="44.7" y="488" class="mon" text-anchor="middle">D</text>
-<rect class="bar" x="68.1" y="461.7" width="20" height="10.3" rx="2" style="animation-delay:1.16s"/>
-<text x="78.1" y="488" class="mon" text-anchor="middle">J</text>
-<rect class="bar" x="101.5" y="437.7" width="20" height="34.3" rx="2" style="animation-delay:1.22s"/>
-<text x="111.5" y="488" class="mon" text-anchor="middle">F</text>
-<rect class="bar" x="134.8" y="402.6" width="20" height="69.4" rx="2" style="animation-delay:1.28s"/>
-<text x="144.8" y="488" class="mon" text-anchor="middle">M</text>
-<rect class="bar" x="168.2" y="429.1" width="20" height="42.9" rx="2" style="animation-delay:1.34s"/>
-<text x="178.2" y="488" class="mon" text-anchor="middle">A</text>
-<rect class="bar" x="201.6" y="443.7" width="20" height="28.3" rx="2" style="animation-delay:1.40s"/>
-<text x="211.6" y="488" class="mon" text-anchor="middle">M</text>
-<rect class="bar" x="235.0" y="455.7" width="20" height="16.3" rx="2" style="animation-delay:1.46s"/>
-<text x="245.0" y="488" class="mon" text-anchor="middle">J</text>
-<rect class="bar" x="268.4" y="470.0" width="20" height="2.0" rx="2" style="animation-delay:1.52s"/>
-<text x="278.4" y="488" class="mon" text-anchor="middle">J</text>
-<rect class="bar" x="301.8" y="466.9" width="20" height="5.1" rx="2" style="animation-delay:1.58s"/>
-<text x="311.8" y="488" class="mon" text-anchor="middle">A</text>
-<rect class="bar" x="335.2" y="463.4" width="20" height="8.6" rx="2" style="animation-delay:1.64s"/>
-<text x="345.2" y="488" class="mon" text-anchor="middle">S</text>
-<rect class="bar top" x="368.5" y="388.0" width="20" height="84.0" rx="2" style="animation-delay:1.70s"/>
-<text x="378.5" y="382.0" class="peak" text-anchor="middle">98</text>
-<text x="378.5" y="488" class="mon" text-anchor="middle">O</text>
-<rect class="bar" x="401.9" y="416.3" width="20" height="55.7" rx="2" style="animation-delay:1.76s"/>
-<text x="411.9" y="488" class="mon" text-anchor="middle">N</text>
-<rect class="bar" x="435.3" y="407.7" width="20" height="64.3" rx="2" style="animation-delay:1.82s"/>
-<text x="445.3" y="488" class="mon" text-anchor="middle">D</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="500" viewBox="0 0 490 500">
+<style>text{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#7f9c95;font-size:11px}
+.t{fill:#e6fff6;font-size:15px} .v{fill:#e6fff6;font-size:24px;font-weight:bold}
+.w{fill:none;stroke:#3dffb0;stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;animation:d .9s linear forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.w{animation:none;stroke-dashoffset:0}}</style>
+<rect width="490" height="500" rx="6" fill="#07110f" stroke="#1f3a33"/>
+<text class="t" x="14" y="28">CH1: did sami code today?</text>
+<text x="476" y="28" text-anchor="end">duty cycle 61%</text>
+<text x="14" y="46">high = yes, low = no. 1 sample per day</text>
+<path d="M14 320H476" stroke="#1f3a33" stroke-dasharray="3 4"/>
+<text x="14" y="92">Dec 28</text><path class="w" pathLength="1" style="animation-delay:0.0s" d="M54 104V104H58.52V104H63.03V104H67.55V104H72.06V70H76.58V104H81.10V104H85.61V104H90.13V104H94.65V104H99.16V104H103.68V104H108.19V104H112.71V104H117.23V104H121.74V104H126.26V104H130.77V104H135.29V104H139.81V104H144.32V104H148.84V104H153.35V104H157.87V104H162.39V104H166.90V70H171.42V70H175.94V70H180.45V70H184.97V70H189.48V70H194.00V70H198.52V70H203.03V104H207.55V70H212.06V70H216.58V70H221.10V104H225.61V70H230.13V70H234.65V70H239.16V70H243.68V104H248.19V70H252.71V104H257.23V104H261.74V70H266.26V104H270.77V70H275.29V70H279.81V70H284.32V70H288.84V104H293.35V70H297.87V70H302.39V70H306.90V70H311.42V70H315.94V70H320.45V104H324.97V70H329.48V70H334.00V70H338.52V70H343.03V70H347.55V70H352.06V70H356.58V70H361.10V70H365.61V70H370.13V70H374.65V70H379.16V70H383.68V70H388.19V70H392.71V70H397.23V70H401.74V70H406.26V70H410.77V70H415.29V70H419.81V70H424.32V70H428.84V70H433.35V70H437.87V70H442.39V70H446.90V70H451.42V70H455.94V70H460.45V70H464.97V70H469.48V70H474.00"/><text x="14" y="154">Mar 31</text><path class="w" pathLength="1" style="animation-delay:0.9s" d="M54 166V132H58.52V166H63.03V166H67.55V132H72.06V132H76.58V132H81.10V132H85.61V132H90.13V132H94.65V132H99.16V166H103.68V166H108.19V132H112.71V132H117.23V132H121.74V132H126.26V132H130.77V132H135.29V132H139.81V132H144.32V132H148.84V132H153.35V166H157.87V132H162.39V132H166.90V132H171.42V132H175.94V132H180.45V132H184.97V132H189.48V166H194.00V132H198.52V166H203.03V132H207.55V166H212.06V132H216.58V132H221.10V132H225.61V132H230.13V132H234.65V132H239.16V132H243.68V132H248.19V132H252.71V132H257.23V132H261.74V132H266.26V132H270.77V132H275.29V166H279.81V132H284.32V132H288.84V166H293.35V166H297.87V166H302.39V166H306.90V132H311.42V166H315.94V166H320.45V166H324.97V132H329.48V132H334.00V132H338.52V132H343.03V166H347.55V166H352.06V166H356.58V166H361.10V132H365.61V166H370.13V132H374.65V132H379.16V132H383.68V166H388.19V132H392.71V132H397.23V132H401.74V132H406.26V132H410.77V166H415.29V132H419.81V132H424.32V132H428.84V132H433.35V166H437.87V132H442.39V166H446.90V132H451.42V166H455.94V166H460.45V166H464.97V166H469.48V166H474.00"/><text x="14" y="216">Jul 2</text><path class="w" pathLength="1" style="animation-delay:1.8s" d="M54 228V228H58.52V228H63.03V228H67.55V228H72.06V228H76.58V228H81.10V228H85.61V228H90.13V228H94.65V228H99.16V228H103.68V228H108.19V228H112.71V228H117.23V228H121.74V228H126.26V228H130.77V228H135.29V228H139.81V228H144.32V228H148.84V228H153.35V228H157.87V228H162.39V228H166.90V228H171.42V228H175.94V228H180.45V228H184.97V228H189.48V228H194.00V228H198.52V228H203.03V228H207.55V228H212.06V228H216.58V228H221.10V228H225.61V194H230.13V228H234.65V228H239.16V228H243.68V228H248.19V228H252.71V228H257.23V228H261.74V228H266.26V228H270.77V228H275.29V228H279.81V194H284.32V194H288.84V228H293.35V228H297.87V228H302.39V228H306.90V228H311.42V228H315.94V228H320.45V228H324.97V228H329.48V228H334.00V228H338.52V228H343.03V228H347.55V228H352.06V228H356.58V228H361.10V194H365.61V228H370.13V228H374.65V228H379.16V194H383.68V194H388.19V194H392.71V228H397.23V228H401.74V228H406.26V228H410.77V228H415.29V194H419.81V228H424.32V194H428.84V228H433.35V228H437.87V228H442.39V228H446.90V228H451.42V228H455.94V228H460.45V194H464.97V194H469.48V194H474.00"/><rect x="126.3" y="250" width="334.2" height="46" fill="#ffb000" opacity=".16"/><text x="14" y="278">Oct 3</text><path class="w" pathLength="1" style="animation-delay:2.7s" d="M54 290V256H58.52V256H63.03V290H67.55V256H72.06V256H76.58V256H81.10V256H85.61V256H90.13V256H94.65V256H99.16V256H103.68V256H108.19V256H112.71V256H117.23V256H121.74V290H126.26V256H130.77V256H135.29V256H139.81V256H144.32V256H148.84V256H153.35V256H157.87V256H162.39V256H166.90V256H171.42V256H175.94V256H180.45V256H184.97V256H189.48V256H194.00V256H198.52V256H203.03V256H207.55V256H212.06V256H216.58V256H221.10V256H225.61V256H230.13V256H234.65V256H239.16V256H243.68V256H248.19V256H252.71V256H257.23V256H261.74V256H266.26V256H270.77V256H275.29V256H279.81V256H284.32V256H288.84V256H293.35V256H297.87V256H302.39V256H306.90V256H311.42V256H315.94V256H320.45V256H324.97V256H329.48V256H334.00V256H338.52V256H343.03V256H347.55V256H352.06V256H356.58V256H361.10V256H365.61V256H370.13V256H374.65V256H379.16V256H383.68V256H388.19V256H392.71V256H397.23V256H401.74V256H406.26V256H410.77V256H415.29V256H419.81V256H424.32V256H428.84V256H433.35V256H437.87V256H442.39V256H446.90V256H451.42V256H455.94V256H460.45"/><text x="24" y="350">current streak</text><text class="v" x="24" y="378">74 d</text><text x="180" y="350">longest streak (amber)</text><text class="v" x="180" y="378">74 d</text><text x="336" y="350">active days</text><text class="v" x="336" y="378">224 / 369</text><text x="24" y="414">contributions</text><text class="v" x="24" y="442">489</text><text x="180" y="414">best day, Oct 26</text><text class="v" x="180" y="442">17</text><text x="336" y="414">per active day</text><text class="v" x="336" y="442">2.2</text>
+<text x="24" y="480">trigger: rising edge on first commit of the day</text>
 </svg>

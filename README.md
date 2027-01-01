@@ -5,6 +5,8 @@
 
 <br><br>
 
+<img src="./skyline.svg" width="860" />
+
 <h3><code>alixsami@github ~ $ whoami</code></h3>
 <table>
   <tr>

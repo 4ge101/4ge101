@@ -1,145 +1,79 @@
 import json
-import os
 from datetime import date
-from html import escape
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "..", "data", "contributions.json")
-OUT = os.path.join(HERE, "..", "stats.svg")
-
-data = json.load(open(SRC))
-USER = data.get("username", "you")
+ROOT = Path(__file__).resolve().parent.parent
+data = json.loads((ROOT / "data/contributions.json").read_text())
 days = data["days"]
 counts = [d["count"] for d in days]
-dates = [d["date"] for d in days]
+n = len(days)
+
+runs, start = [], None  # (first index, last index) of each streak
+for i, c in enumerate(counts + [0]):
+    if c and start is None:
+        start = i
+    elif not c and start is not None:
+        runs.append((start, i - 1))
+        start = None
+size = lambda r: r[1] - r[0] + 1
+longest = max(runs, key=size, default=None)
+# today may still be empty, so a streak ending yesterday still counts
+current = runs[-1] if runs and runs[-1][1] >= n - 2 else None
+total, active = sum(counts), sum(1 for c in counts if c)
+best = max(range(n), key=counts.__getitem__)
 
 
-def fmt(iso):
-    d = date.fromisoformat(iso)
+def fmt(i):
+    d = date.fromisoformat(days[i]["date"])
     return f"{d:%b} {d.day}"
 
 
-total = sum(counts)
-active = sum(1 for c in counts if c > 0)
-pct = round(100 * active / len(days))
-avg = total / active if active else 0
-best_i = max(range(len(counts)), key=lambda i: counts[i])
-
-e = len(days) - 1
-if counts[e] == 0 and e > 0:
-    e -= 1
-s = e
-while s >= 0 and counts[s] > 0:
-    s -= 1
-cur_len = e - s
-cur_range = f"{fmt(dates[s + 1])} – {fmt(dates[e])}" if cur_len else "no streak"
-
-best_len, best_s, run, run_s = 0, 0, 0, 0
-for i, c in enumerate(counts):
-    if c > 0:
-        if run == 0:
-            run_s = i
-        run += 1
-        if run > best_len:
-            best_len, best_s = run, run_s
-    else:
-        run = 0
-long_range = (f"{fmt(dates[best_s])} – {fmt(dates[best_s + best_len - 1])}"
-              if best_len else "no streak")
-
-months = {}
-for d in days:
-    months[d["date"][:7]] = months.get(d["date"][:7], 0) + d["count"]
-month_keys = list(months)
-month_vals = [months[k] for k in month_keys]
-month_lbl = [date(int(k[:4]), int(k[5:]), 1).strftime("%b")[0] for k in month_keys]
-
-W, PAD, TITLE_H = 490, 14, 30
-TW, TH, GAP = (W - 2 * PAD - 10) // 2, 88, 10
-TOP = TITLE_H + 14
-
-tiles = [
-    ("$ current streak", str(cur_len), "days", cur_range, True),
-    ("$ longest streak", str(best_len), "days", long_range, False),
-    ("$ contributions", f"{total:,}", "", "in the last year", False),
-    ("$ active days", str(active), f"/ {len(days)}", f"{pct}% of the year", False),
-    ("$ best day", str(counts[best_i]), "", fmt(dates[best_i]), False),
-    ("$ avg / active day", f"{avg:.1f}", "", "contributions", False),
-]
-
+W, H, LEFT, ROW = 490, 500, 54, 62
+per = -(-n // 4)
+step = (W - LEFT - 16) / per
 out = []
-for i, (label, value, unit, sub, green) in enumerate(tiles):
-    x = PAD + (i % 2) * (TW + GAP)
-    y = TOP + (i // 2) * (TH + GAP)
-    delay = round(0.2 + i * 0.12, 2)
-    ux = x + 14 + len(value) * 17 + 8
-    out.append(f'<g class="f" style="animation-delay:{delay}s">')
-    out.append(f'<rect x="{x}" y="{y}" width="{TW}" height="{TH}" rx="8" class="tile"/>')
-    out.append(f'<text x="{x+14}" y="{y+24}" class="lab">{escape(label)}</text>')
-    out.append(f'<text x="{x+14}" y="{y+58}" class="val{" g" if green else ""}">{escape(value)}</text>')
-    if unit:
-        out.append(f'<text x="{ux}" y="{y+58}" class="unit">{escape(unit)}</text>')
-    out.append(f'<text x="{x+14}" y="{y+77}" class="sub">{escape(sub)}</text>')
-    out.append('</g>')
+for row in range(4):
+    chunk = range(row * per, min(n, (row + 1) * per))
+    hi, lo = 70 + row * ROW, 104 + row * ROW
+    path, x = f"M{LEFT} {lo}", LEFT
+    for i in chunk:
+        y = hi if counts[i] else lo
+        path += f"V{y}H{x + step:.2f}"
+        x += step
+    if longest:
+        s, e = max(longest[0], chunk[0]), min(longest[1], chunk[-1])
+        if s <= e:
+            out.append(f'<rect x="{LEFT + (s - chunk[0]) * step:.1f}" y="{hi - 6}" '
+                       f'width="{(e - s + 1) * step:.1f}" height="46" fill="#ffb000" opacity=".16"/>')
+    out.append(f'<text x="14" y="{lo - 12}">{fmt(chunk[0])}</text>')
+    out.append(f'<path class="w" pathLength="1" style="animation-delay:{row * 0.9}s" d="{path}"/>')
 
-CY = TOP + 3 * (TH + GAP)
-CH = 160
-CW = W - 2 * PAD
-out.append(f'<g class="f" style="animation-delay:1s">')
-out.append(f'<rect x="{PAD}" y="{CY}" width="{CW}" height="{CH}" rx="8" class="tile"/>')
-out.append(f'<text x="{PAD+14}" y="{CY+24}" class="lab">$ contributions / month</text>')
+stats = [
+    ("current streak", f"{size(current) if current else 0} d"),
+    ("longest streak (amber)", f"{size(longest) if longest else 0} d"),
+    ("active days", f"{active} / {n}"),
+    ("contributions", f"{total:,}"),
+    (f"best day, {fmt(best)}", str(counts[best])),
+    ("per active day", f"{total / active if active else 0:.1f}"),
+]
+for i, (label, value) in enumerate(stats):
+    x, y = 24 + (i % 3) * 156, 350 + (i // 3) * 64
+    out.append(f'<text x="{x}" y="{y}">{label}</text><text class="v" x="{x}" y="{y + 28}">{value}</text>')
 
-base = CY + CH - 26
-max_h = 84
-vmax = max(month_vals) or 1
-slot = (CW - 28) / len(month_vals)
-bw = 20
-for i, v in enumerate(month_vals):
-    h = max(2, v / vmax * max_h)
-    bx = PAD + 14 + i * slot + (slot - bw) / 2
-    top = v == vmax
-    out.append(
-        f'<rect class="bar{" top" if top else ""}" x="{bx:.1f}" y="{base-h:.1f}" '
-        f'width="{bw}" height="{h:.1f}" rx="2" style="animation-delay:{1.1+i*0.06:.2f}s"/>'
-    )
-    if top:
-        out.append(f'<text x="{bx+bw/2:.1f}" y="{base-h-6:.1f}" class="peak" text-anchor="middle">{v:,}</text>')
-    out.append(f'<text x="{bx+bw/2:.1f}" y="{base+16}" class="mon" text-anchor="middle">{month_lbl[i]}</text>')
-out.append('</g>')
-
-H = CY + CH + PAD
-
-css = """
-text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.tile { fill: #11161d; stroke: #21262d; }
-.lab { fill: #8b949e; font-size: 12px; }
-.val { fill: #f0f6fc; font-size: 28px; font-weight: bold; }
-.val.g { fill: #39d353; }
-.unit { fill: #8b949e; font-size: 14px; }
-.sub { fill: #6e7681; font-size: 11px; }
-.mon { fill: #8b949e; font-size: 11px; }
-.peak { fill: #c9d1d9; font-size: 11px; }
-.ttl { fill: #6e7681; font-size: 10px; }
-.f { opacity: 0; animation: fade 0.5s ease forwards; }
-.bar { fill: #26a641; transform-box: fill-box; transform-origin: 50% 100%;
-       transform: scaleY(0); animation: grow 0.6s ease forwards; }
-.bar.top { fill: #39d353; }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-"""
-
+duty = round(100 * active / n)
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-<style>{css}</style>
-<rect width="{W}" height="{H}" rx="10" fill="#0d1117" stroke="#30363d"/>
-<rect width="{W}" height="{TITLE_H}" rx="10" fill="#161b22"/>
-<rect y="{TITLE_H-10}" width="{W}" height="10" fill="#161b22"/>
-<circle cx="18" cy="15" r="5" fill="#ff5f56"/>
-<circle cx="36" cy="15" r="5" fill="#ffbd2e"/>
-<circle cx="54" cy="15" r="5" fill="#27c93f"/>
-<text x="{W/2}" y="19" class="ttl" text-anchor="middle">{escape(USER)}@github: ~$ ./stats.sh</text>
-{chr(10).join(out)}
+<style>text{{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#7f9c95;font-size:11px}}
+.t{{fill:#e6fff6;font-size:15px}} .v{{fill:#e6fff6;font-size:24px;font-weight:bold}}
+.w{{fill:none;stroke:#3dffb0;stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;animation:d .9s linear forwards}}
+@keyframes d{{to{{stroke-dashoffset:0}}}}
+@media (prefers-reduced-motion:reduce){{.w{{animation:none;stroke-dashoffset:0}}}}</style>
+<rect width="{W}" height="{H}" rx="6" fill="#07110f" stroke="#1f3a33"/>
+<text class="t" x="14" y="28">CH1: did sami code today?</text>
+<text x="{W - 14}" y="28" text-anchor="end">duty cycle {duty}%</text>
+<text x="14" y="46">high = yes, low = no. 1 sample per day</text>
+<path d="M14 320H{W - 14}" stroke="#1f3a33" stroke-dasharray="3 4"/>
+{"".join(out)}
+<text x="24" y="480">trigger: rising edge on first commit of the day</text>
 </svg>'''
-
-with open(OUT, "w", encoding="utf-8") as f:
-    f.write(svg)
-print("wrote", os.path.abspath(OUT))
+(ROOT / "stats.svg").write_text(svg, encoding="utf-8")
+print("wrote stats.svg")
