@@ -15,8 +15,6 @@
 <br><br>
 <img src="./languages.svg" width="860" />
 
-<br><br>
-
 <h3><code>alixsami@github ~ $ ./projects.sh</code></h3>
 <img src="./projects.svg" width="860" />
 

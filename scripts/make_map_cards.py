@@ -48,38 +48,37 @@ count = {}
 for r in repos:
     for lang in r["langs"]:
         count[lang] = count.get(lang, 0) + 1
-shown = sorted((r for r in repos if r["language"]), key=lambda r: -r["stargazers_count"])[:18]
-spots = []
-for i, r in enumerate(shown):  # golden angle spreads nodes without piling up
-    a, d = i * 2.39996, .42 + .58 * ((i + 1) / len(shown)) ** .5
-    spots.append((355 + 300 * d * math.cos(a), 175 + 108 * d * math.sin(a)))
+shown = sorted((r for r in repos if r["language"]), key=lambda r: -r["stargazers_count"])[:14]
+# two staggered rows around the avatar, so nodes and names never pile up
+spots = [(52 + (i // 2) * 98 + (i % 2) * 40, (198 if i % 2 else 74) + (i // 2 % 2) * (-16 if i % 2 else 16))
+         for i in range(len(shown))]
 lines, nodes, last = [], [], {}
 for i, (r, (x, y)) in enumerate(zip(shown, spots)):
     lang = r["language"]
-    lines.append(f'<path d="M355 175L{x:.0f} {y:.0f}" stroke="{INK}" opacity=".18"/>')
+    lines.append(f'<path d="M355 136L{x:.0f} {y:.0f}" stroke="{INK}" opacity=".18"/>')
     if lang in last:
         px, py = last[lang]
-        d = f"M{px:.0f} {py:.0f}Q355 175 {x:.0f} {y:.0f}"
+        d = f"M{px:.0f} {py:.0f}Q355 136 {x:.0f} {y:.0f}"
         lines.append(f'<path class="l" pathLength="1" d="{d}" stroke="{color(lang)}" style="animation-delay:{i * .1:.1f}s"/>'
                      f'<circle r="2.5" fill="{color(lang)}"><animateMotion path="{d}" dur="3s" repeatCount="indefinite"/></circle>')
     last[lang] = (x, y)
-    size = 22 if r["stargazers_count"] > 1 else 17 if r["stargazers_count"] else 11
+    size = 19 if r["stargazers_count"] > 1 else 15 if r["stargazers_count"] else 11
     name = r["name"] if len(r["name"]) < 18 else r["name"][:16] + "…"
     nodes.append(f'<g class="p" style="animation-delay:{i * .1:.1f}s"><circle cx="{x:.0f}" cy="{y:.0f}" r="{size + 4}" fill="{color(lang)}" opacity=".2"/>'
                  f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{size}" fill="{color(lang)}" stroke="{INK}" stroke-width="2.5"/>{logo(lang, x, y, size * 1.15)}'
                  f'<text x="{x:.0f}" y="{y + size + 12:.0f}" text-anchor="middle">{escape(name)}</text></g>')
 try:
     face = base64.b64encode(fetch(f"https://github.com/{USER}.png?size=96")).decode()
-    centre = ('<clipPath id="a"><circle cx="355" cy="175" r="28"/></clipPath>'
-              f'<image href="data:image/png;base64,{face}" x="327" y="147" width="56" height="56" clip-path="url(#a)"/>')
+    centre = ('<clipPath id="a"><circle cx="355" cy="136" r="28"/></clipPath>'
+              f'<image href="data:image/png;base64,{face}" x="327" y="108" width="56" height="56" clip-path="url(#a)"/>')
 except OSError:
-    centre = '<circle cx="355" cy="175" r="28" fill="#000"/><text x="355" y="179" text-anchor="middle">sami</text>'
+    centre = '<circle cx="355" cy="136" r="28" fill="#000"/><text x="355" y="140" text-anchor="middle">sami</text>'
 legend = ""
 for i, (lang, c) in enumerate(sorted(count.items(), key=lambda kv: -kv[1])):
-    x, y = 730, 36 + i * 28
+    x, y = 730, 30 + i * 22
     legend += (f'<rect x="{x}" y="{y}" width="18" height="18" rx="4" fill="{color(lang)}"/>{logo(lang, x + 9, y + 9, 12)}'
                f'<text x="{x + 24}" y="{y + 13}">{escape(lang)} {c}</text>')
-H = max(330, 50 + 28 * len(count))
+H = max(235, 36 + 22 * len(count))
 body = f'<g transform="translate(0 26)">{"".join(lines)}{"".join(nodes)}{centre}{legend}</g>'
 css = ("text{font-weight:bold;font-size:10px}.l{fill:none;stroke-width:3;stroke-dasharray:1;animation:l 1.2s both}"
        "@keyframes l{from{stroke-dashoffset:1}}.p{animation:p .5s both}@keyframes p{from{opacity:0}}")
