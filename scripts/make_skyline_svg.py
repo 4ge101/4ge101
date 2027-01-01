@@ -50,7 +50,7 @@ for i, d in enumerate(days):
         if c == peak:
             x, y = at(u + .45, v + .45, h + 10)
             block += f'<circle class="t" cx="{x:.0f}" cy="{y:.0f}" r="4" fill="#ffd23f" stroke="#17120f"/>'
-        items.append((depth, f'<g class="k" style="animation-delay:{.2 + i * .01:.2f}s">{block}</g>'))
+        items.append((depth, f'<g class="k" style="animation-delay:{.2 + i * .01:.2f}s"><g class="j" style="animation-delay:{4.6 + (i + offset) // 7 * .07:.2f}s">{block}</g></g>'))
     elif rng.random() < .1:
         items.append((depth, bush(u + .5, v + .5)))
 for side in (-4.4, 4.4):
@@ -61,12 +61,13 @@ for side in (-4.4, 4.4):
 ground = box(-weeks / 2 - 1.5, -5, weeks + 3, 10, -14, 0, "#8fce5a", "#8a5a36", "#6e4528")
 clouds = "".join(f'<g class="c" style="animation-delay:-{n * 13}s"><path fill="#fff" stroke="#17120f" stroke-width="2" '
                  f'd="M0 {y}h50v-8h-10v-8h-26v8h-14z"/></g>' for n, y in enumerate((62, 92, 50)))
-css = """.k{animation:k .6s cubic-bezier(.3,1.6,.5,1) both}@keyframes k{from{opacity:0;transform:translateY(-70px)}}
+css = """.j{animation:j 4s ease-in-out infinite}@keyframes j{0%,16%,100%{transform:translateY(0)}8%{transform:translateY(-12px)}12%{transform:translateY(0)}14%{transform:translateY(-3px)}}
+.k{animation:k .6s cubic-bezier(.3,1.6,.5,1) both}@keyframes k{from{opacity:0;transform:translateY(-70px)}}
 .s{animation:s 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes s{from{transform:skewX(-7deg)}to{transform:skewX(7deg)}}
 .c{animation:c 40s linear infinite}@keyframes c{from{transform:translateX(-60px)}to{transform:translateX(880px)}}
 .t{animation:t 1s infinite alternate}@keyframes t{to{opacity:.2}}
-@media (prefers-reduced-motion:reduce){.k,.s,.c,.t{animation:none}}"""
+@media (prefers-reduced-motion:reduce){.k,.j,.s,.c,.t{animation:none}}"""
 body = (clouds + ground + "".join(s for _, s in sorted(items, key=lambda t: t[0]))
         + f'<text x="844" y="326" text-anchor="end">{total:,} blocks mined. Click to rotate.</text>')
 (ROOT / "skyline.svg").write_text(frame(860, 340, "BLOCK WORLD", body, css), encoding="utf-8")
