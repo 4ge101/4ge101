@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Block World</title>
+<style>body{margin:0;background:#fff8e3;font:900 italic 18px Arial;text-align:center}
+canvas{width:100%;height:85vh;touch-action:none;cursor:grab}</style>
+<p>Drag to rotate</p><canvas></canvas>
+<script>
+const days=[0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 1, 1, 1, 2, 1, 1, 0, 1, 1, 1, 0, 2, 3, 1, 3, 0, 1, 0, 0, 1, 0, 1, 9, 2, 3, 0, 1, 1, 2, 1, 1, 1, 0, 2, 1, 2, 1, 4, 6, 6, 1, 7, 1, 7, 1, 1, 2, 2, 1, 3, 3, 5, 5, 2, 1, 1, 4, 1, 1, 1, 1, 1, 5, 2, 2, 2, 1, 0, 0, 1, 4, 1, 1, 1, 1, 1, 0, 0, 1, 1, 2, 1, 2, 3, 2, 1, 2, 6, 0, 3, 5, 4, 3, 2, 1, 1, 0, 2, 0, 2, 0, 4, 2, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 3, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 3, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 1, 2, 5, 11, 0, 4, 1, 1, 1, 3, 1, 3, 10, 1, 1, 2, 2, 0, 3, 3, 1, 1, 2, 1, 4, 17, 7, 3, 2, 2, 3, 1, 3, 2, 3, 2, 2, 2, 1, 4, 2, 2, 3, 1, 2, 3, 4, 2, 2, 2, 1, 1, 3, 1, 1, 1, 2, 5, 3, 2, 2, 1, 2, 2, 2, 3, 3, 1, 4, 2, 2, 2, 3, 2, 1, 3, 8, 3, 2, 2, 2, 2, 2, 2, 2, 4, 2, 2, 2, 2, 1, 4],off=0,weeks=53,peak=17;
+const cv=document.querySelector('canvas'),g=cv.getContext('2d');
+let angle=.49,last=null;
+function draw(){
+ const W=cv.width=cv.clientWidth,H=cv.height=cv.clientHeight,s=W/62,c=Math.cos(angle),n=Math.sin(angle);
+ const at=(u,v,h)=>[W/2+(u*c-v*n)*s,H/2+(u*n+v*c)*s*.5-h*s/10];
+ const poly=(p,f)=>{g.beginPath();p.forEach(q=>g.lineTo(...q));g.fillStyle=f;g.fill()};
+ function box(u,v,du,dv,lo,hi,top,a,b){
+  const k=[[u,v],[u+du,v],[u+du,v+dv],[u,v+dv]],nm=[[0,-1],[1,0],[0,1],[-1,0]];
+  nm.forEach(([x,y],i)=>{if(x*n+y*c>0){const p=k[i],q=k[(i+1)%4];
+   poly([at(...p,hi),at(...q,hi),at(...q,lo),at(...p,lo)],i%2?b:a)}});
+  poly(k.map(p=>at(...p,hi)),top)}
+ box(-weeks/2-1.5,-5,weeks+3,10,-14,0,'#8fce5a','#8a5a36','#6e4528');
+ days.map((d,i)=>[Math.floor((i+off)/7)-weeks/2,(i+off)%7-3.5,d])
+  .filter(d=>d[2]).sort((a,b)=>a[0]*n+a[1]*c-b[0]*n-b[1]*c)
+  .forEach(([u,v,count])=>{const h=6+44*Math.sqrt(count/peak);
+   box(u,v,.9,.9,0,h-4,'#5fbf3f','#a8703f','#825230');
+   box(u,v,.9,.9,h-4,h,'#6fd24a','#3f8f2f','#2f7024')});
+}
+cv.onpointerdown=e=>{last=e.clientX;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(last!==null){angle+=(e.clientX-last)*.01;last=e.clientX;draw()}};
+cv.onpointerup=cv.onpointercancel=()=>last=null;
+onresize=draw;draw();
+</script>

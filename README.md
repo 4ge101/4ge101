@@ -7,7 +7,7 @@
 <table>
   <tr>
     <td valign="top"><img src="./sami-ascii.svg" width="490" /></td>
-    <td valign="top"><img src="./stats.svg" width="860" /></td>
+    <td valign="top"><img src="./stats.svg" width="490" /></td>
   </tr>
 </table>
 
@@ -27,11 +27,8 @@
 <img src="https://img.shields.io/badge/Embedded_Systems-C51A4A?style=for-the-badge&logo=raspberrypi&logoColor=white" />
 <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
 
-<br><br>
-
-<img src="./skyline.svg" width="860" />
-<br><br>
-<img src="./languages.svg" width="420" />
-<img src="./projects.svg" width="420" />
+<a href="https://4ge101.github.io/4ge101/"><img src="./skyline.svg" width="600" /></a>
+<img src="./stats.svg" width="860" />
+<img src="./languages.svg" width="720" />
 
 </div>

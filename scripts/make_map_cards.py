@@ -57,21 +57,30 @@ def save(name, heading, h, body):
     print("wrote", name)
 
 
-# languages: circle size = number of repos using it
+# every language; circle size = number of repos using it
 count = {}
 for r in repos:
     for lang in r["langs"]:
         count[lang] = count.get(lang, 0) + 1
-top = sorted(count.items(), key=lambda kv: -kv[1])[:8]
+top = sorted(count.items(), key=lambda kv: -kv[1])
 lines, nodes = [], []
 for i, (lang, c) in enumerate(top):
     angle = 2 * math.pi * i / len(top) - math.pi / 2
-    x, y = 245 + 180 * math.cos(angle), 225 + 135 * math.sin(angle)
-    lines.append(line((245, 225), (x, y), color(lang)))
-    nodes.append(node(x, y, 10 + 18 * c / top[0][1], color(lang), lang,
-                      f"{c} repo{'s' if c > 1 else ''}", i))
-centre = '<circle cx="245" cy="225" r="30" fill="#ffd23f" stroke="#17120f" stroke-width="3"/><text class="b" x="245" y="229">sami</text>'
-save("languages.svg", "What I build with", 420, "".join(lines + nodes) + centre)
+    far = 1 if len(top) < 9 or i % 2 == 0 else .62  # two rings when crowded
+    x, y = 360 + 295 * far * math.cos(angle), 295 + 180 * far * math.sin(angle)
+    d = f"M360 295Q{(360 + x) / 2 + (y - 295) * .18:.0f} {(295 + y) / 2 - (x - 360) * .18:.0f} {x:.0f} {y:.0f}"
+    lines.append(f'<path class="l" pathLength="1" d="{d}" stroke="{color(lang)}" style="animation-delay:{i * .12:.2f}s"/>'
+                 f'<circle r="4" fill="{INK}" opacity="0"><animateMotion path="{d}" dur="2.4s" begin="{1 + i * .2:.1f}s" repeatCount="indefinite"/>'
+                 f'<set attributeName="opacity" to="1" begin="{1 + i * .2:.1f}s"/></circle>')
+    nodes.append(node(x, y, 12 + 18 * c / top[0][1], color(lang), lang, f"{c} repo{'s' if c > 1 else ''}", i))
+centre = ('<circle cx="360" cy="295" r="38" fill="#ffd23f" stroke="#17120f" stroke-width="4"/>'
+          '<text class="b" x="360" y="300">sami</text>')
+css = (".b{font-weight:900;font-style:italic;font-size:13px}text{text-anchor:middle}.h{text-anchor:start}"
+       ".p{animation:p .5s both}@keyframes p{from{opacity:0}}"
+       ".l{fill:none;stroke-width:5;stroke-dasharray:1;animation:l .9s ease-out both}@keyframes l{from{stroke-dashoffset:1}}")
+(ROOT / "languages.svg").write_text(
+    frame(720, 540, "LANGUAGES I BUILD WITH", "".join(lines) + centre + "".join(nodes), css), encoding="utf-8")
+
 
 # projects: lines join projects that share a language
 best = ([r for n in PICKS for r in repos if r["name"] == n] if PICKS

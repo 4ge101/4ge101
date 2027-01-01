@@ -47,5 +47,5 @@ for i, (label, value, cap) in enumerate(rows):
         out.append(f'<rect class="b" style="animation-delay:{i * .15 + k * .05:.2f}s" x="{246 + k * 23}" y="{y}" '
                    f'width="16" height="15" fill="{BLUE if k < filled else "#fff"}" stroke="{INK}" stroke-width="2"/>')
 css = ".b{animation:p .3s both}@keyframes p{from{opacity:0}}"
-(ROOT / "stats.svg").write_text(frame(490, 270, "POWER STATS", "".join(out), css), encoding="utf-8")
+(ROOT / "stats.svg").write_text(frame(490, 270, "POWER STATS", "".join(out), css).replace('width="490" height="270" viewBox', 'width="860" height="474" viewBox', 1), encoding="utf-8")
 print("wrote stats.svg")
