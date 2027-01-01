@@ -6,6 +6,8 @@ import urllib.request
 from html import escape
 from pathlib import Path
 
+from comic import INK, frame
+
 ROOT = Path(__file__).resolve().parent.parent
 USER = "4ge101"
 PICKS = ["miso", "ResuceLink", "MarsBond"]  # change to your favourites (max 4)
@@ -38,24 +40,20 @@ def color(lang):
 
 def node(x, y, radius, fill, title, sub, i):
     return (f'<g class="p" style="animation-delay:{0.3 + i * 0.15:.2f}s">'
-            f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{radius + 5:.0f}" fill="{fill}" opacity=".18"/>'
+            f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{radius + 5:.0f}" fill="#fff" stroke="{INK}" stroke-width="3"/>'
             f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{radius:.0f}" fill="{fill}"/>'
             f'<text class="b" x="{x:.0f}" y="{y + radius + 18:.0f}">{escape(title)}</text>'
             f'<text x="{x:.0f}" y="{y + radius + 32:.0f}">{escape(sub)}</text></g>')
 
 
 def line(a, b, stroke):
-    return f'<path d="M{a[0]:.0f} {a[1]:.0f}L{b[0]:.0f} {b[1]:.0f}" stroke="{stroke}" opacity=".45"/>'
+    return f'<path d="M{a[0]:.0f} {a[1]:.0f}L{b[0]:.0f} {b[1]:.0f}" stroke="{stroke}" stroke-width="4"/>'
 
 
 def save(name, heading, h, body):
-    (ROOT / name).write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="490" height="{h}" viewBox="0 0 490 {h}">
-<style>text{{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#8b949e;font-size:11px;text-anchor:middle}}
-.b{{fill:#f0f6fc;font-weight:bold;font-size:12px}}.h{{fill:#f0f6fc;font-weight:bold;font-size:18px;text-anchor:start}}
-.p{{opacity:0;animation:p .5s ease forwards}}@keyframes p{{to{{opacity:1}}}}</style>
-<rect width="490" height="{h}" rx="10" fill="#11181a"/>
-<text class="h" x="20" y="32">{heading}</text>
-{body}</svg>''', encoding="utf-8")
+    css = (".b{font-weight:900;font-style:italic;font-size:13px}text{text-anchor:middle}.h{text-anchor:start}"
+           ".p{animation:p .5s both}@keyframes p{from{opacity:0}}")
+    (ROOT / name).write_text(frame(490, h, heading.upper(), body, css), encoding="utf-8")
     print("wrote", name)
 
 
@@ -72,7 +70,7 @@ for i, (lang, c) in enumerate(top):
     lines.append(line((245, 225), (x, y), color(lang)))
     nodes.append(node(x, y, 10 + 18 * c / top[0][1], color(lang), lang,
                       f"{c} repo{'s' if c > 1 else ''}", i))
-centre = '<circle cx="245" cy="225" r="30" fill="#000"/><text class="b" x="245" y="229">sami</text>'
+centre = '<circle cx="245" cy="225" r="30" fill="#ffd23f" stroke="#17120f" stroke-width="3"/><text class="b" x="245" y="229">sami</text>'
 save("languages.svg", "What I build with", 420, "".join(lines + nodes) + centre)
 
 # projects: lines join projects that share a language
