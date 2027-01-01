@@ -3,6 +3,8 @@ import os
 import random
 from datetime import date
 
+from comic import INK, frame
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "data", "contributions.json")
 OUT = os.path.join(HERE, "..", "contrib-heatmap.svg")
@@ -13,7 +15,7 @@ TORCH = True                     # torch on the block (glows and flickers)
 DECOR = True                     # stars, moon, grass tufts and flowers
 S = 3.0                          # size of Steve and Herobrine
 
-PALETTE = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+PALETTE = ["#ffffff", "#b8eb8a", "#6fd24a", "#3f9e2f", "#1f6b1f"]
 GLOW = ["#161b22", "#1f8f4a", "#2fbf5f", "#4ae07a", "#9dffbd"]   # colour of the flash while a square appears
 CELL, GAP = 12, 2
 PITCH = CELL + GAP
@@ -24,8 +26,8 @@ MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 CSS = """
-.lb { fill: #8b949e; font: 10px ui-monospace, Menlo, Consolas, monospace; }
-.ft { fill: #c9d1d9; font: 12px ui-monospace, Menlo, Consolas, monospace; }
+.lb { fill: #17120f; font: 10px ui-monospace, Menlo, Consolas, monospace; }
+.ft { fill: #17120f; font: 12px ui-monospace, Menlo, Consolas, monospace; }
 .c { opacity: 0; animation: pop 0.4s ease forwards; }
 @keyframes pop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .gl { opacity: 0; animation: glow 1.1s ease-out forwards; }
@@ -54,7 +56,7 @@ for d in days:
     delay = round((week + row) * 0.03, 2)
     blocks.append(
         f'<g class="c" style="animation-delay:{delay}s">'
-        f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" fill="{color}"/>'
+        f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" fill="{color}" stroke="{INK}" stroke-width="1"/>'
         f'<use href="#bv" x="{x}" y="{y}"/></g>'
     )
     if d["level"] > 0:
@@ -243,7 +245,7 @@ dow_txt = "".join(
 footer = f"{total:,} contributions in the last year"
 
 # ---------- write the svg ----------
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+svg = f'''<g transform="translate(0,36)">
 <defs>
   <g id="bv">
     <rect width="{CELL}" height="1.5" fill="#ffffff" opacity="0.2"/>
@@ -268,8 +270,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
     <stop offset="1" stop-color="#ffb454" stop-opacity="0"/>
   </radialGradient>
 </defs>
-<style>{CSS}</style>
-<rect width="{W}" height="{H}" rx="10" fill="#0d1117"/>
+<rect x="{PAD - 6}" y="16" width="{W - 2 * PAD + 12}" height="{GROUND - 6}" fill="#17224a" stroke="{INK}" stroke-width="4"/>
 <rect x="{PAD}" y="{GROUND}" width="{W - 2 * PAD}" height="4" fill="url(#grass)"/>
 <rect x="{PAD}" y="{GROUND + 4}" width="{W - 2 * PAD}" height="6" fill="url(#dirt)"/>
 {decor}
@@ -279,7 +280,8 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
 <g filter="url(#gb)">{"".join(glows)}</g>
 {"".join(blocks)}
 <text x="{GX}" y="{H - 12}" class="ft">{footer}</text>
-</svg>'''
+</g>'''
+svg = frame(W, H + 36, "CONTRIBUTIONS", svg, CSS)
 
 with open(OUT, "w", encoding="utf-8") as f:
     f.write(svg)

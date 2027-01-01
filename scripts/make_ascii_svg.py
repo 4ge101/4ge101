@@ -4,6 +4,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from comic import INK, frame
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "source-cutout.png")
 OUT_NAME = "sami-ascii.svg"
@@ -19,8 +21,8 @@ MARGIN = 20
 TOTAL_TIME = 2.5
 ROW_GAP = 0.012
 ROW_START = 0.3
-CURSOR = "#ffffff"
-CURSOR_EDGE = "#0d1117"
+CURSOR = "#ff4d7a"
+CURSOR_EDGE = INK
 CURSOR_SIZE = 0.4
 
 USER = "sami"
@@ -67,7 +69,7 @@ for y in range(rows):
             s += " "
         else:
             v = small[y, x] ** GAMMA
-            s += RAMP[min(int(v * n_r), n_r - 1)]
+            s += RAMP[1 + min(int((1 - v) * (n_r - 1)), n_r - 2)]
     lines.append(s.rstrip())
 
 PAD = 14
@@ -145,7 +147,7 @@ foot_end = foot_begin + foot_dur
 if STATIC:
     foot_clip = ""
     foot_clip_attr = ""
-    foot_cursor = f'<rect x="{PAD + fwidth + 1:.1f}" y="{foot_y - 9}" width="5" height="10" fill="#e6edf3"/>'
+    foot_cursor = f'<rect x="{PAD + fwidth + 1:.1f}" y="{foot_y - 9}" width="5" height="10" fill="{INK}"/>'
 else:
     foot_clip = (
         f'<clipPath id="cf"><rect x="{PAD}" y="{foot_y - 12}" width="0" height="16">'
@@ -154,7 +156,7 @@ else:
     )
     foot_clip_attr = ' clip-path="url(#cf)"'
     foot_cursor = (
-        f'<rect x="{PAD}" y="{foot_y - 9}" width="5" height="10" fill="#e6edf3" opacity="0">'
+        f'<rect x="{PAD}" y="{foot_y - 9}" width="5" height="10" fill="{INK}" opacity="0">'
         f'<set attributeName="opacity" to="1" begin="{foot_begin:.2f}s"/>'
         f'<animate attributeName="x" from="{PAD}" to="{PAD + fwidth + 1:.1f}" begin="{foot_begin:.2f}s" '
         f'dur="{foot_dur:.2f}s" fill="freeze"/>'
@@ -162,30 +164,15 @@ else:
         f'dur="1s" begin="{foot_end:.2f}s" repeatCount="indefinite"/></rect>'
     )
 
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-<defs>
-  {"".join(clips)}{foot_clip}
-</defs>
-<style>
-  text {{ font-family: ui-monospace, Menlo, Consolas, monospace; }}
-  .r {{ font-size: {FS}px; fill: #c9d1d9; }}
-  .ttl {{ font-size: 9px; fill: #6e7681; }}
-  .ft {{ font-size: {FF}px; fill: #8b949e; }}
-  .ft tspan {{ fill: #f0f6fc; }}
-</style>
-<rect width="{W}" height="{H}" rx="10" fill="#0d1117" stroke="#30363d"/>
-<rect width="{W}" height="{TITLE_H}" rx="10" fill="#161b22"/>
-<rect y="{TITLE_H - 10}" width="{W}" height="10" fill="#161b22"/>
-<circle cx="16" cy="14" r="4.5" fill="#ff5f56"/>
-<circle cx="32" cy="14" r="4.5" fill="#ffbd2e"/>
-<circle cx="48" cy="14" r="4.5" fill="#27c93f"/>
-<text x="{W / 2}" y="17" class="ttl" text-anchor="middle">{USER}@github: ~$ ./portrait.sh</text>
+css = (f"text{{font-family:ui-monospace,Menlo,Consolas,monospace}}.r{{font-size:{FS}px;font-weight:bold}}"
+       f".ft{{font-size:{FF}px;font-weight:bold}}.ft tspan{{fill:#d6245a}}")
+inner = f'''<defs>{"".join(clips)}{foot_clip}</defs>
+<rect x="12" y="52" width="{W - 24}" height="{H - FOOT_H - 58}" fill="#fff" stroke="{INK}" stroke-width="3"/>
 {chr(10).join(body)}
-<line x1="0" y1="{H - FOOT_H}" x2="{W}" y2="{H - FOOT_H}" stroke="#21262d"/>
 <text x="{PAD}" y="{foot_y}" class="ft" textLength="{fwidth:.1f}" lengthAdjust="spacing" xml:space="preserve"{foot_clip_attr}>{prompt}<tspan>{NAME}</tspan></text>
 {cursor_svg}
-{foot_cursor}
-</svg>'''
+{foot_cursor}'''
+svg = frame(W, H, "WHOAMI", inner, css)
 
 with open(OUT, "w", encoding="utf-8") as f:
     f.write(svg)
