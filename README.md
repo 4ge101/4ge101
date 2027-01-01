@@ -3,10 +3,6 @@
 <h3><code>alixsami@github ~ $ ./contributions.sh</code></h3>
 <img src="./contrib-heatmap.svg" width="860" />
 
-<br><br>
-
-<img src="./skyline.svg" width="860" />
-
 <h3><code>alixsami@github ~ $ whoami</code></h3>
 <table>
   <tr>
@@ -30,6 +26,10 @@
 <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
 <img src="https://img.shields.io/badge/Embedded_Systems-C51A4A?style=for-the-badge&logo=raspberrypi&logoColor=white" />
 <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+
+<br><br>
+
+<img src="./skyline.svg" width="860" />
 
 </div>
 
