@@ -40,12 +40,15 @@ rows = [  # label, value, full bar
 ]
 out = []
 for i, (label, value, cap) in enumerate(rows):
-    y = 62 + i * 34
-    out.append(f'<text x="20" y="{y + 12}">{label}</text><text x="232" y="{y + 12}" text-anchor="end">{value}</text>')
+    x, y = 20 + (i % 2) * 231, 62 + (i // 2) * 150
     filled = min(10, round(10 * value / cap))
-    for k in range(10):
-        out.append(f'<rect class="b" style="animation-delay:{i * .15 + k * .05:.2f}s" x="{246 + k * 23}" y="{y}" '
-                   f'width="16" height="15" fill="{BLUE if k < filled else "#fff"}" stroke="{INK}" stroke-width="2"/>')
-css = ".b{animation:p .3s both}@keyframes p{from{opacity:0}}"
-(ROOT / "stats.svg").write_text(frame(490, 270, "POWER STATS", "".join(out), css).replace('width="490" height="270" viewBox', 'width="860" height="474" viewBox', 1), encoding="utf-8")
+    bars = "".join(f'<rect x="{x + 14 + k * 19}" y="{y + 104}" width="15" height="16" stroke="{INK}" stroke-width="2" '
+                   f'fill="{BLUE if k < filled else "#fff"}"/>' for k in range(10))
+    out.append(f'<g class="b" style="animation-delay:{i * .15:.2f}s"><rect x="{x + 5}" y="{y + 5}" width="219" height="136" fill="{INK}"/>'
+               f'<rect x="{x}" y="{y}" width="219" height="136" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+               f'<rect x="{x}" y="{y}" width="219" height="30" fill="{"#ff4d7a" if i % 3 == 0 else "#ffd23f"}" stroke="{INK}" stroke-width="3"/>'
+               f'<text x="{x + 110}" y="{y + 20}" text-anchor="middle" style="font-weight:900">{label}</text>'
+               f'<text class="h" x="{x + 110}" y="{y + 84}" text-anchor="middle" style="font-size:46px">{value}</text>{bars}</g>')
+css = ".b{animation:p .5s both}@keyframes p{from{opacity:0;transform:translateY(14px)}}"
+(ROOT / "stats.svg").write_text(frame(490, 548, "POWER STATS", "".join(out), css), encoding="utf-8")
 print("wrote stats.svg")
