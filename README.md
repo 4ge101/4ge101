@@ -12,13 +12,14 @@
 <br><br>
 
 <h3><code>alixsami@github ~ $ ./world.sh</code></h3>
-<a href="https://4ge101.github.io/4ge101/"><img src="./skyline.svg" width="420" valign="top" /></a>
-<img src="./languages.svg" width="420" valign="top" />
+<a href="https://4ge101.github.io/4ge101/"><img src="./skyline.svg" width="640" /></a>
+<br><br>
+<img src="./languages.svg" width="640" />
 
 <br><br>
 
 <h3><code>alixsami@github ~ $ ./projects.sh</code></h3>
-<img src="./projects.svg" width="600" />
+<img src="./projects.svg" width="640" />
 
 <br><br>
 

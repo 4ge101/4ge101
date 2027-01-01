@@ -55,7 +55,7 @@ for i, r in enumerate(shown):  # golden angle spreads nodes without piling up
 lines, nodes, last = [], [], {}
 for i, (r, (x, y)) in enumerate(zip(shown, spots)):
     lang = r["language"]
-    lines.append(f'<path d="M300 190L{x:.0f} {y:.0f}" stroke="#fff" opacity=".08"/>')
+    lines.append(f'<path d="M300 190L{x:.0f} {y:.0f}" stroke="{INK}" opacity=".18"/>')
     if lang in last:
         px, py = last[lang]
         d = f"M{px:.0f} {py:.0f}Q300 190 {x:.0f} {y:.0f}"
@@ -65,7 +65,7 @@ for i, (r, (x, y)) in enumerate(zip(shown, spots)):
     size = 22 if r["stargazers_count"] > 1 else 17 if r["stargazers_count"] else 11
     name = r["name"] if len(r["name"]) < 18 else r["name"][:16] + "…"
     nodes.append(f'<g class="p" style="animation-delay:{i * .1:.1f}s"><circle cx="{x:.0f}" cy="{y:.0f}" r="{size + 4}" fill="{color(lang)}" opacity=".2"/>'
-                 f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{size}" fill="{color(lang)}"/>{logo(lang, x, y, size * 1.15)}'
+                 f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{size}" fill="{color(lang)}" stroke="{INK}" stroke-width="2.5"/>{logo(lang, x, y, size * 1.15)}'
                  f'<text x="{x:.0f}" y="{y + size + 12:.0f}" text-anchor="middle">{escape(name)}</text></g>')
 try:
     face = base64.b64encode(fetch(f"https://github.com/{USER}.png?size=96")).decode()
@@ -79,12 +79,10 @@ for i, (lang, c) in enumerate(sorted(count.items(), key=lambda kv: -kv[1])):
     legend += (f'<rect x="{x}" y="{y}" width="18" height="18" rx="4" fill="{color(lang)}"/>{logo(lang, x + 9, y + 9, 12)}'
                f'<text x="{x + 24}" y="{y + 13}">{escape(lang)} {c}</text>')
 H = 372 + 24 * math.ceil(len(count) / 5)
-(ROOT / "languages.svg").write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="600" height="{H}" viewBox="0 0 600 {H}">
-<style>text{{font:bold 10px Arial,sans-serif;fill:#f0f6fc}}.l{{fill:none;stroke-width:1.5;opacity:.6;stroke-dasharray:1;animation:l 1.2s both}}
-@keyframes l{{from{{stroke-dashoffset:1}}}}.p{{animation:p .5s both}}@keyframes p{{from{{opacity:0}}}}</style>
-<rect width="600" height="{H}" rx="10" fill="#11181a"/>
-<text x="20" y="30" style="font-size:18px">Languages I build with</text>
-{"".join(lines)}{"".join(nodes)}{centre}{legend}</svg>''', encoding="utf-8")
+body = f'<g transform="translate(0 26)">{"".join(lines)}{"".join(nodes)}{centre}{legend}</g>'
+css = ("text{font-weight:bold;font-size:10px}.l{fill:none;stroke-width:3;stroke-dasharray:1;animation:l 1.2s both}"
+       "@keyframes l{from{stroke-dashoffset:1}}.p{animation:p .5s both}@keyframes p{from{opacity:0}}")
+(ROOT / "languages.svg").write_text(frame(600, H + 30, "LANGUAGES I BUILD WITH", body, css), encoding="utf-8")
 
 # projects: stacked cards, each one drops onto the pile
 best = [r for n in PICKS for r in repos if r["name"] == n]
