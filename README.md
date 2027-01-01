@@ -5,14 +5,13 @@
 
 <br><br>
 
+<h3><code>alixsami@github ~ $ ./world.sh</code></h3>
+<a href="https://4ge101.github.io/4ge101/"><img src="./skyline.svg" width="860" /></a>
+
 <h3><code>alixsami@github ~ $ whoami</code></h3>
 <img src="./sami-ascii.svg" width="420" valign="top" />
 <img src="./stats.svg" width="420" valign="top" />
 
-<br><br>
-
-<h3><code>alixsami@github ~ $ ./world.sh</code></h3>
-<a href="https://4ge101.github.io/4ge101/"><img src="./skyline.svg" width="640" /></a>
 <br><br>
 <img src="./languages.svg" width="640" />
 
