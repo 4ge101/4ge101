@@ -69,7 +69,7 @@ for y in range(rows):
             s += " "
         else:
             v = small[y, x] ** GAMMA
-            s += RAMP[min(int(v * n_r), n_r - 1)]
+            s += RAMP[1 + min(int((1 - v) * (n_r - 1)), n_r - 2)]
     lines.append(s.rstrip())
 
 PAD = 14
@@ -164,10 +164,10 @@ else:
         f'dur="1s" begin="{foot_end:.2f}s" repeatCount="indefinite"/></rect>'
     )
 
-css = (f"text{{font-family:ui-monospace,Menlo,Consolas,monospace}}.r{{font-size:{FS}px;font-weight:bold;fill:#f0f6fc}}"
+css = (f"text{{font-family:ui-monospace,Menlo,Consolas,monospace}}.r{{font-size:{FS}px;font-weight:bold;fill:#17120f}}"
        f".ft{{font-size:{FF}px;font-weight:bold}}.ft tspan{{fill:#d6245a}}")
 inner = f'''<defs>{"".join(clips)}{foot_clip}</defs>
-<rect x="12" y="52" width="{W - 24}" height="{H - FOOT_H - 58}" fill="#0d1117" stroke="{INK}" stroke-width="4"/>
+<rect x="12" y="52" width="{W - 24}" height="{H - FOOT_H - 58}" fill="#fff" stroke="{INK}" stroke-width="4"/>
 {chr(10).join(body)}
 <text x="{PAD}" y="{foot_y}" class="ft" textLength="{fwidth:.1f}" lengthAdjust="spacing" xml:space="preserve"{foot_clip_attr}>{prompt}<tspan>{NAME}</tspan></text>
 {cursor_svg}

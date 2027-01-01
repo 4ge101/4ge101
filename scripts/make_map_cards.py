@@ -89,16 +89,16 @@ best = [r for n in PICKS for r in repos if r["name"] == n]
 cards = ""
 for i, r in enumerate(best):
     x, y, lang = 24 + i * 266, 64 + i * 8, r["language"]
-    about = textwrap.wrap(r.get("description") or "No description yet", 28)[:2]
+    about = textwrap.wrap(r.get("description") or "No description yet", 28)[:4]
     cards += (f'<g class="k" style="animation-delay:{i * .4:.1f}s">'
-              f'<rect x="{x + 6}" y="{y + 6}" width="280" height="126" fill="{INK}"/>'
-              f'<rect x="{x}" y="{y}" width="280" height="126" fill="#fff" stroke="{INK}" stroke-width="4"/>'
-              f'<rect x="{x}" y="{y}" width="62" height="126" fill="{color(lang)}" stroke="{INK}" stroke-width="4"/>'
-              f'{logo(lang, x + 31, y + 40, 34)}'
+              f'<rect x="{x + 6}" y="{y + 6}" width="280" height="170" fill="{INK}"/>'
+              f'<rect x="{x}" y="{y}" width="280" height="170" fill="#fff" stroke="{INK}" stroke-width="4"/>'
+              f'<rect x="{x}" y="{y}" width="62" height="170" fill="{color(lang)}" stroke="{INK}" stroke-width="4"/>'
+              f'{logo(lang, x + 31, y + 85, 40)}'
               f'<text class="n" x="{x + 74}" y="{y + 32}">{escape(r["name"])}</text>'
               + "".join(f'<text x="{x + 74}" y="{y + 60 + k * 17}">{escape(t)}</text>' for k, t in enumerate(about))
-              + f'<text x="{x + 74}" y="{y + 112}">★ {r["stargazers_count"]}  {escape(lang or "")}</text></g>')
+              + f'<text x="{x + 74}" y="{y + 152}">★ {r["stargazers_count"]}  {escape(lang or "")}</text></g>')
 css = (".n{font:italic 900 19px Arial,sans-serif}.k{animation:k .6s cubic-bezier(.3,1.5,.5,1) both}"
        "@keyframes k{from{opacity:0;transform:translateY(-40px)}}")
-(ROOT / "projects.svg").write_text(frame(860, 220, "BEST PROJECTS", cards, css), encoding="utf-8")
+(ROOT / "projects.svg").write_text(frame(860, 265, "BEST PROJECTS", cards, css), encoding="utf-8")
 print("wrote languages.svg and projects.svg", sorted(count))
