@@ -18,7 +18,7 @@ items = []
 
 
 def at(u, v, h=0):
-    return 300 + (u * co - v * si) * 10, 228 + (u * si + v * co) * 5 - h
+    return 430 + (u * co - v * si) * 14, 196 + (u * si + v * co) * 7 - h
 
 
 def poly(points, fill):
@@ -60,16 +60,16 @@ for side in (-4.4, 4.4):
 
 ground = box(-weeks / 2 - 1.5, -5, weeks + 3, 10, -14, 0, "#8fce5a", "#8a5a36", "#6e4528")
 clouds = "".join(f'<g class="c" style="animation-delay:-{n * 13}s"><path fill="#fff" stroke="#17120f" stroke-width="2" '
-                 f'd="M0 {y}h50v-8h-10v-8h-26v8h-14z"/></g>' for n, y in enumerate((88, 120, 70)))
+                 f'd="M0 {y}h50v-8h-10v-8h-26v8h-14z"/></g>' for n, y in enumerate((62, 92, 50)))
 css = """.k{animation:k .6s cubic-bezier(.3,1.6,.5,1) both}@keyframes k{from{opacity:0;transform:translateY(-70px)}}
 .s{animation:s 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes s{from{transform:skewX(-7deg)}to{transform:skewX(7deg)}}
-.c{animation:c 40s linear infinite}@keyframes c{from{transform:translateX(-60px)}to{transform:translateX(620px)}}
+.c{animation:c 40s linear infinite}@keyframes c{from{transform:translateX(-60px)}to{transform:translateX(880px)}}
 .t{animation:t 1s infinite alternate}@keyframes t{to{opacity:.2}}
 @media (prefers-reduced-motion:reduce){.k,.s,.c,.t{animation:none}}"""
 body = (clouds + ground + "".join(s for _, s in sorted(items, key=lambda t: t[0]))
-        + f'<text x="584" y="366" text-anchor="end">{total:,} blocks mined. Click to rotate.</text>')
-(ROOT / "skyline.svg").write_text(frame(600, 380, "BLOCK WORLD", body, css), encoding="utf-8")
+        + f'<text x="844" y="326" text-anchor="end">{total:,} blocks mined. Click to rotate.</text>')
+(ROOT / "skyline.svg").write_text(frame(860, 340, "BLOCK WORLD", body, css), encoding="utf-8")
 
 PAGE = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Block World</title>

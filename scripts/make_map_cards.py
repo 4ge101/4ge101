@@ -2,6 +2,7 @@ import base64
 import json
 import math
 import os
+import textwrap
 import urllib.request
 from html import escape
 from pathlib import Path
@@ -51,14 +52,14 @@ shown = sorted((r for r in repos if r["language"]), key=lambda r: -r["stargazers
 spots = []
 for i, r in enumerate(shown):  # golden angle spreads nodes without piling up
     a, d = i * 2.39996, .42 + .58 * ((i + 1) / len(shown)) ** .5
-    spots.append((300 + 245 * d * math.cos(a), 190 + 128 * d * math.sin(a)))
+    spots.append((355 + 300 * d * math.cos(a), 175 + 108 * d * math.sin(a)))
 lines, nodes, last = [], [], {}
 for i, (r, (x, y)) in enumerate(zip(shown, spots)):
     lang = r["language"]
-    lines.append(f'<path d="M300 190L{x:.0f} {y:.0f}" stroke="{INK}" opacity=".18"/>')
+    lines.append(f'<path d="M355 175L{x:.0f} {y:.0f}" stroke="{INK}" opacity=".18"/>')
     if lang in last:
         px, py = last[lang]
-        d = f"M{px:.0f} {py:.0f}Q300 190 {x:.0f} {y:.0f}"
+        d = f"M{px:.0f} {py:.0f}Q355 175 {x:.0f} {y:.0f}"
         lines.append(f'<path class="l" pathLength="1" d="{d}" stroke="{color(lang)}" style="animation-delay:{i * .1:.1f}s"/>'
                      f'<circle r="2.5" fill="{color(lang)}"><animateMotion path="{d}" dur="3s" repeatCount="indefinite"/></circle>')
     last[lang] = (x, y)
@@ -69,36 +70,36 @@ for i, (r, (x, y)) in enumerate(zip(shown, spots)):
                  f'<text x="{x:.0f}" y="{y + size + 12:.0f}" text-anchor="middle">{escape(name)}</text></g>')
 try:
     face = base64.b64encode(fetch(f"https://github.com/{USER}.png?size=96")).decode()
-    centre = ('<clipPath id="a"><circle cx="300" cy="190" r="28"/></clipPath>'
-              f'<image href="data:image/png;base64,{face}" x="272" y="162" width="56" height="56" clip-path="url(#a)"/>')
+    centre = ('<clipPath id="a"><circle cx="355" cy="175" r="28"/></clipPath>'
+              f'<image href="data:image/png;base64,{face}" x="327" y="147" width="56" height="56" clip-path="url(#a)"/>')
 except OSError:
-    centre = '<circle cx="300" cy="190" r="28" fill="#000"/><text x="300" y="194" text-anchor="middle">sami</text>'
+    centre = '<circle cx="355" cy="175" r="28" fill="#000"/><text x="355" y="179" text-anchor="middle">sami</text>'
 legend = ""
 for i, (lang, c) in enumerate(sorted(count.items(), key=lambda kv: -kv[1])):
-    x, y = 16 + (i % 5) * 116, 366 + (i // 5) * 24
+    x, y = 730, 36 + i * 28
     legend += (f'<rect x="{x}" y="{y}" width="18" height="18" rx="4" fill="{color(lang)}"/>{logo(lang, x + 9, y + 9, 12)}'
                f'<text x="{x + 24}" y="{y + 13}">{escape(lang)} {c}</text>')
-H = 372 + 24 * math.ceil(len(count) / 5)
+H = max(330, 50 + 28 * len(count))
 body = f'<g transform="translate(0 26)">{"".join(lines)}{"".join(nodes)}{centre}{legend}</g>'
 css = ("text{font-weight:bold;font-size:10px}.l{fill:none;stroke-width:3;stroke-dasharray:1;animation:l 1.2s both}"
        "@keyframes l{from{stroke-dashoffset:1}}.p{animation:p .5s both}@keyframes p{from{opacity:0}}")
-(ROOT / "languages.svg").write_text(frame(600, H + 30, "LANGUAGES I BUILD WITH", body, css), encoding="utf-8")
+(ROOT / "languages.svg").write_text(frame(860, H + 30, "LANGUAGES I BUILD WITH", body, css), encoding="utf-8")
 
 # projects: stacked cards, each one drops onto the pile
 best = [r for n in PICKS for r in repos if r["name"] == n]
 cards = ""
 for i, r in enumerate(best):
-    x, y, lang = 40 + i * 22, 62 + i * 82, r["language"]
-    about = (r.get("description") or "No description yet")[:58]
+    x, y, lang = 24 + i * 266, 64 + i * 8, r["language"]
+    about = textwrap.wrap(r.get("description") or "No description yet", 28)[:2]
     cards += (f'<g class="k" style="animation-delay:{i * .4:.1f}s">'
-              f'<rect x="{x + 6}" y="{y + 6}" width="476" height="130" fill="{INK}"/>'
-              f'<rect x="{x}" y="{y}" width="476" height="130" fill="#fff" stroke="{INK}" stroke-width="4"/>'
-              f'<rect x="{x}" y="{y}" width="76" height="130" fill="{color(lang)}" stroke="{INK}" stroke-width="4"/>'
-              f'{logo(lang, x + 38, y + 44, 40)}'
-              f'<text class="n" x="{x + 94}" y="{y + 36}">{escape(r["name"])}</text>'
-              f'<text x="{x + 94}" y="{y + 62}">{escape(about)}</text>'
-              f'<text x="{x + 460}" y="{y + 36}" text-anchor="end">★ {r["stargazers_count"]}</text></g>')
-css = (".n{font:italic 900 22px Arial,sans-serif}.k{animation:k .6s cubic-bezier(.3,1.5,.5,1) both}"
+              f'<rect x="{x + 6}" y="{y + 6}" width="280" height="126" fill="{INK}"/>'
+              f'<rect x="{x}" y="{y}" width="280" height="126" fill="#fff" stroke="{INK}" stroke-width="4"/>'
+              f'<rect x="{x}" y="{y}" width="62" height="126" fill="{color(lang)}" stroke="{INK}" stroke-width="4"/>'
+              f'{logo(lang, x + 31, y + 40, 34)}'
+              f'<text class="n" x="{x + 74}" y="{y + 32}">{escape(r["name"])}</text>'
+              + "".join(f'<text x="{x + 74}" y="{y + 60 + k * 17}">{escape(t)}</text>' for k, t in enumerate(about))
+              + f'<text x="{x + 74}" y="{y + 112}">★ {r["stargazers_count"]}  {escape(lang or "")}</text></g>')
+css = (".n{font:italic 900 19px Arial,sans-serif}.k{animation:k .6s cubic-bezier(.3,1.5,.5,1) both}"
        "@keyframes k{from{opacity:0;transform:translateY(-40px)}}")
-(ROOT / "projects.svg").write_text(frame(600, 90 + len(best) * 82 + 60, "BEST PROJECTS", cards, css), encoding="utf-8")
+(ROOT / "projects.svg").write_text(frame(860, 220, "BEST PROJECTS", cards, css), encoding="utf-8")
 print("wrote languages.svg and projects.svg", sorted(count))

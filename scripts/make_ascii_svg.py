@@ -11,10 +11,10 @@ SRC = os.path.join(HERE, "..", "source-cutout.png")
 OUT_NAME = "sami-ascii.svg"
 OUT = os.path.join(HERE, "..", OUT_NAME)
 
-COLS = 110
+COLS = 130
 RAMP = " .:-=+*#%@"
 GAMMA = 0.8
-FS = 7
+FS = 5.8
 CW, CH = FS * 0.6, FS * 1.0
 MARGIN = 20
 
@@ -69,11 +69,11 @@ for y in range(rows):
             s += " "
         else:
             v = small[y, x] ** GAMMA
-            s += RAMP[1 + min(int((1 - v) * (n_r - 1)), n_r - 2)]
+            s += RAMP[min(int(v * n_r), n_r - 1)]
     lines.append(s.rstrip())
 
 PAD = 14
-TITLE_H = 28
+TITLE_H = 38
 FOOT_H = 30
 W = round(COLS * CW + PAD * 2)
 H = round(TITLE_H + PAD + rows * CH + PAD + FOOT_H)
@@ -164,10 +164,10 @@ else:
         f'dur="1s" begin="{foot_end:.2f}s" repeatCount="indefinite"/></rect>'
     )
 
-css = (f"text{{font-family:ui-monospace,Menlo,Consolas,monospace}}.r{{font-size:{FS}px;font-weight:bold}}"
+css = (f"text{{font-family:ui-monospace,Menlo,Consolas,monospace}}.r{{font-size:{FS}px;font-weight:bold;fill:#f0f6fc}}"
        f".ft{{font-size:{FF}px;font-weight:bold}}.ft tspan{{fill:#d6245a}}")
 inner = f'''<defs>{"".join(clips)}{foot_clip}</defs>
-<rect x="12" y="52" width="{W - 24}" height="{H - FOOT_H - 58}" fill="#fff" stroke="{INK}" stroke-width="3"/>
+<rect x="12" y="52" width="{W - 24}" height="{H - FOOT_H - 58}" fill="#0d1117" stroke="{INK}" stroke-width="4"/>
 {chr(10).join(body)}
 <text x="{PAD}" y="{foot_y}" class="ft" textLength="{fwidth:.1f}" lengthAdjust="spacing" xml:space="preserve"{foot_clip_attr}>{prompt}<tspan>{NAME}</tspan></text>
 {cursor_svg}
