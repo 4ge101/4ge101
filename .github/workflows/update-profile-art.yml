@@ -33,8 +33,13 @@ jobs:
       - name: Draw stats card
         run: python scripts/make_stats_card.py
 
+      - name: Draw language and project cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/make_map_cards.py
+
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: refresh contribution graph [skip ci]"
-          file_pattern: "data/contributions.json contrib-heatmap.svg stats.svg skyline.svg"
+          file_pattern: "data/contributions.json contrib-heatmap.svg stats.svg skyline.svg languages.svg projects.svg"

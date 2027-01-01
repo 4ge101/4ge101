@@ -62,16 +62,16 @@ for i, (label, value) in enumerate(stats):
 
 duty = round(100 * active / n)
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-<style>text{{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#7f9c95;font-size:11px}}
-.t{{fill:#e6fff6;font-size:15px}} .v{{fill:#e6fff6;font-size:24px;font-weight:bold}}
-.w{{fill:none;stroke:#3dffb0;stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;animation:d .9s linear forwards}}
+<style>text{{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#8b949e;font-size:11px}}
+.t{{fill:#f0f6fc;font-size:15px}} .v{{fill:#f0f6fc;font-size:24px;font-weight:bold}}
+.w{{fill:none;stroke:#3fb950;stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;animation:d .9s linear forwards}}
 @keyframes d{{to{{stroke-dashoffset:0}}}}
 @media (prefers-reduced-motion:reduce){{.w{{animation:none;stroke-dashoffset:0}}}}</style>
-<rect width="{W}" height="{H}" rx="6" fill="#07110f" stroke="#1f3a33"/>
+<rect width="{W}" height="{H}" rx="6" fill="#11181a" stroke="#263235"/>
 <text class="t" x="14" y="28">CH1: did sami code today?</text>
 <text x="{W - 14}" y="28" text-anchor="end">duty cycle {duty}%</text>
 <text x="14" y="46">high = yes, low = no. 1 sample per day</text>
-<path d="M14 320H{W - 14}" stroke="#1f3a33" stroke-dasharray="3 4"/>
+<path d="M14 320H{W - 14}" stroke="#263235" stroke-dasharray="3 4"/>
 {"".join(out)}
 <text x="24" y="480">trigger: rising edge on first commit of the day</text>
 </svg>'''

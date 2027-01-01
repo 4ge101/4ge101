@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="340" viewBox="0 0 490 340">
+<style>text{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#8b949e;font-size:11px;text-anchor:middle}
+.b{fill:#f0f6fc;font-weight:bold;font-size:12px}.h{fill:#f0f6fc;font-weight:bold;font-size:18px;text-anchor:start}
+.p{opacity:0;animation:p .5s ease forwards}@keyframes p{to{opacity:1}}</style>
+<rect width="490" height="340" rx="10" fill="#11181a"/>
+<text class="h" x="20" y="32">Best projects</text>
+<path d="M360 120L130 100" stroke="#dea584" opacity=".45"/><path d="M120 240L130 100" stroke="#dea584" opacity=".45"/><path d="M120 240L360 120" stroke="#dea584" opacity=".45"/><g class="p" style="animation-delay:0.30s"><circle cx="130" cy="100" r="35" fill="#427819" opacity=".18"/><circle cx="130" cy="100" r="30" fill="#427819"/><text class="b" x="130" y="148">miso</text><text x="130" y="162">Makefile, ★ 2</text></g><g class="p" style="animation-delay:0.45s"><circle cx="360" cy="120" r="35" fill="#dea584" opacity=".18"/><circle cx="360" cy="120" r="30" fill="#dea584"/><text class="b" x="360" y="168">ResuceLink</text><text x="360" y="182">Rust, ★ 1</text></g><g class="p" style="animation-delay:0.60s"><circle cx="120" cy="240" r="35" fill="#3178c6" opacity=".18"/><circle cx="120" cy="240" r="30" fill="#3178c6"/><text class="b" x="120" y="288">MarsBond</text><text x="120" y="302">TypeScript, ★ 1</text></g></svg>

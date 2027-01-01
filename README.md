@@ -30,6 +30,8 @@
 <br><br>
 
 <img src="./skyline.svg" width="860" />
+<br><br>
+<img src="./languages.svg" width="420" />
+<img src="./projects.svg" width="420" />
 
 </div>
-
