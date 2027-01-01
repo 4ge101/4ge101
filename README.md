@@ -7,7 +7,7 @@
 <table>
   <tr>
     <td valign="top"><img src="./sami-ascii.svg" width="490" /></td>
-    <td valign="top"><img src="./stats.svg" width="490" height="490" /></td>
+    <td valign="top"><img src="./stats.svg" width="860" /></td>
   </tr>
 </table>
 
