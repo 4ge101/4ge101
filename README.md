@@ -13,12 +13,12 @@
 <img src="./stats.svg" width="420" valign="top" />
 
 <br><br>
-<img src="./languages.svg" width="860" height="600" />
+<img src="./languages.svg" width="640" />
 
 <br><br>
 
 <h3><code>alixsami@github ~ $ ./projects.sh</code></h3>
-<img src="./projects.svg" width="860" height="600" />
+<img src="./projects.svg" width="640" />
 
 <br><br>
 
